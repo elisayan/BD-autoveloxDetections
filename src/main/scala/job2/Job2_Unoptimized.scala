@@ -6,7 +6,7 @@ import utils._
 
 object Job2_Unoptimized {
 
-  val path_to_datasets = "dataset/sample/"
+  val path_to_datasets = "dataset/big/"
 
   val path_rdd1 = path_to_datasets + "rdd1_Detections.csv"
   val path_rdd2 = path_to_datasets + "rdd2_InfoAutovelox.csv"
