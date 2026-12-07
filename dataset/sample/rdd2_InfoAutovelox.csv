@@ -1,0 +1,20 @@
+﻿ID_AUTOVELOX,VIA,CITTA,REGIONE,NAZIONE,DATA_INSTALLAZIONE,TIPOLOGIA,VELOCITA_MAX_CONSENTITA,ULTIMA_DATA_CONTROLLO
+1,"Via Proietti, 87",Reggio Calabria,Calabria,Italia,2023-01-24,Fake,90,2024-11-12
+2,"Piazza Agostino, 4 Piano 2",Cagliari,Sardegna,Italia,2025-06-01,Real,70,2025-09-08
+3,"Viale Cagnotto, 34",Catanzaro,Calabria,Italia,2022-12-29,Real,90,2025-01-29
+4,"Piazza Lazzaro, 88 Appartamento 66",Torino,Piemonte,Italia,2022-08-26,Fake,90,2026-08-21
+5,"Strada Boiardo, 65",Olbia,Sardegna,Italia,2024-10-19,Fake,30,2025-02-26
+6,"Rotonda Angelo, 634",Lecce,Puglia,Italia,2024-01-01,Real,110,2026-11-18
+7,"Piazza Raffaele, 948",Alessandria,Piemonte,Italia,2023-04-23,Fake,30,2023-08-20
+8,"Viale Volta, 27 Appartamento 2",Padova,Veneto,Italia,2023-09-03,Real,50,2024-09-13
+9,"Canale Pellegrino, 54",Aosta,Valle d'Aosta,Italia,2025-06-20,Real,90,2025-10-07
+10,"Via Maffei, 0",Cagliari,Sardegna,Italia,2022-12-10,Real,90,2022-12-25
+11,"Canale Geronimo, 7 Appartamento 3",Vicenza,Veneto,Italia,2024-01-28,Real,90,2025-02-07
+12,"Piazza Pagnotto, 45 Piano 2",Roma,Lazio,Italia,2024-06-18,Real,130,2026-02-07
+13,"Stretto Eco, 68",Bologna,Emilia-Romagna,Italia,2024-11-08,Fake,110,2025-05-20
+14,"Contrada Sanguineti, 92 Appartamento 1",Taranto,Puglia,Italia,2023-09-22,Fake,50,2026-11-22
+15,"Piazza Cibin, 42 Appartamento 62",Sassari,Sardegna,Italia,2022-01-26,Real,130,2024-03-19
+16,"Piazza Sagese, 712 Piano 7",Asti,Piemonte,Italia,2023-10-12,Fake,70,2026-04-30
+17,"Incrocio Varano, 853 Appartamento 91",Alessandria,Piemonte,Italia,2023-01-12,Real,30,2023-04-05
+18,"Stretto Giosuè, 981",Aosta,Valle d'Aosta,Italia,2022-06-27,Real,30,2026-03-31
+19,"Borgo Romina, 23 Piano 5",Potenza,Basilicata,Italia,2024-11-12,Fake,30,2026-07-26

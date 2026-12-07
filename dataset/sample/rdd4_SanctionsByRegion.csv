@@ -1,0 +1,101 @@
+﻿regione,fascia_superamento,ammontare_multa,tolleranza,decurtazione_punti
+Abruzzo,"(0, 10)",100,2,1
+Abruzzo,"(10, 20)",100,3,1
+Abruzzo,"(20, 30)",100,4,2
+Abruzzo,"(30, 40)",100,5,2
+Abruzzo,"(40, 200)",100,10,4
+Basilicata,"(0, 10)",100,2,1
+Basilicata,"(10, 20)",100,3,1
+Basilicata,"(20, 30)",100,4,2
+Basilicata,"(30, 40)",100,5,2
+Basilicata,"(40, 200)",100,10,4
+Calabria,"(0, 10)",100,2,1
+Calabria,"(10, 20)",100,3,1
+Calabria,"(20, 30)",100,4,2
+Calabria,"(30, 40)",100,5,2
+Calabria,"(40, 200)",100,10,4
+Campania,"(0, 10)",200,2,1
+Campania,"(10, 20)",200,3,2
+Campania,"(20, 30)",200,4,3
+Campania,"(30, 40)",200,5,4
+Campania,"(40, 200)",200,10,8
+Emilia-Romagna,"(0, 10)",300,2,2
+Emilia-Romagna,"(10, 20)",300,3,3
+Emilia-Romagna,"(20, 30)",300,4,5
+Emilia-Romagna,"(30, 40)",300,5,6
+Emilia-Romagna,"(40, 200)",300,10,12
+Friuli-Venezia Giulia,"(0, 10)",100,2,1
+Friuli-Venezia Giulia,"(10, 20)",100,3,2
+Friuli-Venezia Giulia,"(20, 30)",100,4,3
+Friuli-Venezia Giulia,"(30, 40)",100,5,4
+Friuli-Venezia Giulia,"(40, 200)",100,10,8
+Lazio,"(0, 10)",400,2,2
+Lazio,"(10, 20)",400,3,4
+Lazio,"(20, 30)",400,4,6
+Lazio,"(30, 40)",400,5,8
+Lazio,"(40, 200)",400,10,16
+Liguria,"(0, 10)",200,2,1
+Liguria,"(10, 20)",200,3,2
+Liguria,"(20, 30)",200,4,3
+Liguria,"(30, 40)",200,5,4
+Liguria,"(40, 200)",200,10,8
+Lombardia,"(0, 10)",400,2,2
+Lombardia,"(10, 20)",400,3,4
+Lombardia,"(20, 30)",400,4,6
+Lombardia,"(30, 40)",400,5,8
+Lombardia,"(40, 200)",400,10,16
+Marche,"(0, 10)",300,2,2
+Marche,"(10, 20)",300,3,3
+Marche,"(20, 30)",300,4,5
+Marche,"(30, 40)",300,5,6
+Marche,"(40, 200)",300,10,12
+Molise,"(0, 10)",100,2,1
+Molise,"(10, 20)",100,3,1
+Molise,"(20, 30)",100,4,2
+Molise,"(30, 40)",100,5,2
+Molise,"(40, 200)",100,10,4
+Piemonte,"(0, 10)",200,2,1
+Piemonte,"(10, 20)",200,3,2
+Piemonte,"(20, 30)",200,4,3
+Piemonte,"(30, 40)",200,5,4
+Piemonte,"(40, 200)",200,10,8
+Puglia,"(0, 10)",100,2,1
+Puglia,"(10, 20)",100,3,1
+Puglia,"(20, 30)",100,4,2
+Puglia,"(30, 40)",100,5,2
+Puglia,"(40, 200)",100,10,4
+Sardegna,"(0, 10)",100,2,1
+Sardegna,"(10, 20)",100,3,1
+Sardegna,"(20, 30)",100,4,2
+Sardegna,"(30, 40)",100,5,2
+Sardegna,"(40, 200)",100,10,4
+Sicilia,"(0, 10)",100,2,1
+Sicilia,"(10, 20)",100,3,1
+Sicilia,"(20, 30)",100,4,2
+Sicilia,"(30, 40)",100,5,2
+Sicilia,"(40, 200)",100,10,4
+Toscana,"(0, 10)",200,2,1
+Toscana,"(10, 20)",200,3,2
+Toscana,"(20, 30)",200,4,3
+Toscana,"(30, 40)",200,5,4
+Toscana,"(40, 200)",200,10,8
+Trentino-Alto Adige,"(0, 10)",200,2,1
+Trentino-Alto Adige,"(10, 20)",200,3,2
+Trentino-Alto Adige,"(20, 30)",200,4,3
+Trentino-Alto Adige,"(30, 40)",200,5,4
+Trentino-Alto Adige,"(40, 200)",200,10,8
+Umbria,"(0, 10)",200,2,1
+Umbria,"(10, 20)",200,3,2
+Umbria,"(20, 30)",200,4,3
+Umbria,"(30, 40)",200,5,4
+Umbria,"(40, 200)",200,10,8
+Valle d'Aosta,"(0, 10)",100,2,1
+Valle d'Aosta,"(10, 20)",100,3,1
+Valle d'Aosta,"(20, 30)",100,4,2
+Valle d'Aosta,"(30, 40)",100,5,2
+Valle d'Aosta,"(40, 200)",100,10,4
+Veneto,"(0, 10)",200,2,1
+Veneto,"(10, 20)",200,3,2
+Veneto,"(20, 30)",200,4,3
+Veneto,"(30, 40)",200,5,4
+Veneto,"(40, 200)",200,10,8
