@@ -108,8 +108,7 @@ object AutoveloxDetectionsParser {
     try {
       val fields = line.split(commaRegex)
 
-      // Converts the tier string (e.g. "(0, 10)") into an integer tuple (Int, Int)
-      val tierStr = fields(1).trim.replaceAll("[\\(\\)]", "")
+      val tierStr = fields(1).trim.replaceAll("[\"\\(\\)]", "")
       val tierParts = tierStr.split(",")
       val exceedanceTier =
         (tierParts(0).trim.toInt, tierParts(1).trim.toInt)

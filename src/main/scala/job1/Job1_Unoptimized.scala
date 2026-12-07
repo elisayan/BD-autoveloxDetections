@@ -6,7 +6,7 @@ import utils._
 
 object Job1_Unoptimized {
 
-  val path_to_datasets = "dataset/big/"
+  val path_to_datasets = "dataset/sample/"
 
   val path_rdd1 = path_to_datasets + "rdd1_Detections.csv"
   val path_rdd2 = path_to_datasets + "rdd2_InfoAutovelox.csv"
@@ -59,7 +59,6 @@ object Job1_Unoptimized {
         val owner = x._2._1
         val detection = x._2._2
         val isViolation = if (detection._5 == "Y") 1 else 0
-        // Nota: verifica che nel tuo parser "Null" sia mappato a -1
         val speedList = List((detection._2, detection._4))
 
         ((detection._1, licensePlate), (1, isViolation, speedList, (licensePlate, owner._1, owner._2, owner._3)))
@@ -91,7 +90,7 @@ object Job1_Unoptimized {
       .map { x =>
         val region = x._2._4
         val bracketList = x._2._3.map { case (overspeed, paid_YN) =>
-          if (overspeed != -1) {
+          if (overspeed > 0) {
             val bracket = if (overspeed / 10 <= 3) ((overspeed / 10) * 10, (overspeed / 10 + 1) * 10) else (40, 200)
             (bracket, paid_YN)
           } else {
