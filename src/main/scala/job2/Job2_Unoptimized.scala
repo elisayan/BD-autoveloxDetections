@@ -39,7 +39,7 @@ object Job2_Unoptimized {
     val rdd3 = rdd3_raw.zipWithIndex().filter(_._2 != 0).keys.flatMap(AutoveloxDetectionsParser.parseRdd3)
 
     rdd3
-      // 1. (licensePlate, (cf, name, surname, propLevel, dateReg))  
+      // 1. (licensePlate, (cf, name, surname, propLevel, dateReg))
       .map(x => (x._8, (x._1, x._2, x._3, x._10, x._9)))
       // 2. ReduceByKey to keep a single record per licensePlate based on highest propLevel
       .reduceByKey { (v1, v2) =>
@@ -65,17 +65,19 @@ object Job2_Unoptimized {
       .map { case (_, ((detectedSpeed, paidYN, ownerInfo), maxSpeed)) =>
         (ownerInfo, (detectedSpeed - maxSpeed, paidYN))
       }
-      // 9. MapValues to build vector statistics (0-4 index bounded by min(..., 4))
+      // 9. MapValues: format is (vector, isPaid, count) -> entspricht Python mapValues
       .mapValues { case (exceedance, paidYN) =>
         val tierIdx = scala.math.min(exceedance / 10, 4)
         val vector = List.tabulate(5)(index => if (index == tierIdx) 1 else 0)
         val isPaid = if (paidYN == "Y") 1 else 0
         (vector, isPaid, 1)
       }
-      // 10. ReduceByKey to aggregate vector, total paid fines, and total detections per owner
+      // 10. ReduceByKey: properly aligning (summedVector, sumPaid, sumDetections)
       .reduceByKey { (v1, v2) =>
         val summedVector = v1._1.zip(v2._1).map { case (a, b) => a + b }
-        (summedVector, v1._2 + v2._2, v1._3 + v2._3)
+        val sumPaid = v1._2 + v2._2
+        val sumDetections = v1._3 + v2._3
+        (summedVector, sumPaid, sumDetections)
       }
       // 11. Map to extract dominant tier, total paid fines, and total detections
       .map { case (_, (vector, totPaid, totDetections)) =>
