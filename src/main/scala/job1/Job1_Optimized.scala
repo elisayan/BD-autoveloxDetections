@@ -43,7 +43,7 @@ object Job1_Optimized {
       // 1. (licensePlate, (cf, name, surname, dateReg, dateChangeProp))
       .map(x => (x._8, (x._1, x._2, x._3, x._9, x._11)))
       // 2. Filter current owners (dateChangeProp == "Null")
-      .filter { case (_, (_, _, _, _, dateChangeProp)) => dateChangeProp == "Null" }
+      .filter { case (_, (_, _, _, _, dateChangeProp)) => dateChangeProp.equalsIgnoreCase("null") }
       // 3. (licensePlate, (cf, name, surname, dateReg))
       .map { case (plate, (cf, name, surname, dateReg, _)) => (plate, (cf, name, surname, dateReg)) }
       // 4. Join with rdd1: (licensePlate, (idAutovelox, detectedSpeed, dateTimeDetection, paid_YN, violation_YN))
