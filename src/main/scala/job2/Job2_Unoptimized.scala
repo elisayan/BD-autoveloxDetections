@@ -61,9 +61,9 @@ object Job2_Unoptimized {
       }
       // 7. Join with rdd2
       .join(rdd2.map(x => (x._1, x._8)))
-      // 8. Map to format: ((cf, name, surname, dateReg), (speedExceedance, paid_YN))
+      // 8. Map to format: (cf, (speedExceedance, paid_YN))
       .map { case (_, ((detectedSpeed, paidYN, ownerInfo), maxSpeed)) =>
-        (ownerInfo, (detectedSpeed - maxSpeed, paidYN))
+        (ownerInfo._1, (detectedSpeed - maxSpeed, paidYN))
       }
       // 9. MapValues: format is (vector, isPaid, count) -> entspricht Python mapValues
       .mapValues { case (exceedance, paidYN) =>
