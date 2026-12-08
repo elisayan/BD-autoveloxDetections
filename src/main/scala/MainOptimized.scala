@@ -19,13 +19,13 @@ object MainOptimized {
     Commons.initializeSparkContext(deploymentMode, spark.sparkContext)
     val writeMode = if (deploymentMode == "sharedRemote") "remote" else deploymentMode
 
-    // 1. Calcola e mette in cache l'RDD condiviso
+    // Compute and cache the shared RDD
     val rddCached = Job1_Optimized.buildCachedRdd(spark, deploymentMode)
 
-    // 2. Esegue Job 1 e salva in output/job1_optimized
+    // Run Job 1 and save to output/job1_optimized
     Job1_Optimized.runFromCache(spark, rddCached, deploymentMode, writeMode)
 
-    // 3. Riutilizza rddCached già in RAM per Job 2 e salva in output/job2_optimized
+    // Reuse rddCached already in RAM for Job 2 and save to output/job2_optimized
     Job2_Optimized.runFromCache(rddCached, writeMode)
   }
 }
