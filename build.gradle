@@ -9,11 +9,14 @@ plugins {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
-shadowJar { zip64 = true }
+shadowJar {
+    zip64 = true
+    archiveClassifier.set('')
+}
 
 // Package the AWS CLI credentials without keeping a second copy under src/main/resources.
 processResources {
@@ -31,18 +34,10 @@ scalastyle {
     failOnWarning = false
 }
 
-// In this section you declare where to find the dependencies of your project
 repositories {
     mavenCentral()
 }
 
-// To download sources and javadoc
-// eclipse {
-//     classpath {
-//         downloadJavadoc = true
-//         downloadSources = true
-//     }
-// }
 idea {
     module {
         downloadJavadoc = true
@@ -51,37 +46,30 @@ idea {
 }
 
 dependencies {
-    // This dependency is exported to consumers, that is to say found on their compile classpath.
-    // api 'org.apache.commons:commons-math3:3.6.1'
-
-    // This dependency is used internally, and not exposed to consumers on their own compile classpath.
     implementation 'com.google.guava:guava:21.0'
     implementation 'org.apache.commons:commons-math3:3.6.1'
 
-    // Libraries for Spark
-    implementation 'org.scala-lang:scala-library:2.13.17'
-    implementation 'org.scala-lang:scala-reflect:2.13.17'
-    implementation 'org.scala-lang:scala-compiler:2.13.17'
-    implementation 'org.apache.spark:spark-core_2.13:4.2.0'
-    implementation 'org.apache.spark:spark-sql_2.13:4.2.0'
-    implementation 'org.apache.spark:spark-streaming_2.13:4.2.0'
-    implementation 'org.apache.spark:spark-hive_2.13:4.2.0'
+    // Spark & Scala allineati a AWS EMR 7.5.0 (Spark 3.5.3 + Scala 2.12)
+    compileOnly 'org.scala-lang:scala-library:2.12.18'
+    compileOnly 'org.scala-lang:scala-reflect:2.12.18'
+    compileOnly 'org.scala-lang:scala-compiler:2.12.18'
+    compileOnly 'org.apache.spark:spark-core_2.12:3.5.3'
+    compileOnly 'org.apache.spark:spark-sql_2.12:3.5.3'
+    compileOnly 'org.apache.spark:spark-streaming_2.12:3.5.3'
+    compileOnly 'org.apache.spark:spark-hive_2.12:3.5.3'
+    compileOnly 'org.apache.hadoop:hadoop-aws:3.4.0'
 
-    //implementation 'org.scala-sbt:compiler-bridge_2.12:1.9.3'
-
-    // Use JUnit test framework
+    // Per eseguire i test/job in locale nel container senza errori NoClassDefFoundError
+    testImplementation 'org.scala-lang:scala-library:2.12.18'
+    testImplementation 'org.apache.spark:spark-core_2.12:3.5.3'
+    testImplementation 'org.apache.spark:spark-sql_2.12:3.5.3'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.3.1'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.3.1'
-
-    // https://mvnrepository.com/artifact/org.apache.hadoop/hadoop-aws
-    implementation group: 'org.apache.hadoop', name: 'hadoop-aws', version: '3.4.0'
 }
 
 test {
-    // useJUnit()
     useJUnitPlatform()
     maxHeapSize = '1G'
 }
 
-// tasks to run by executing ./gradlew
 defaultTasks 'clean', 'build'
